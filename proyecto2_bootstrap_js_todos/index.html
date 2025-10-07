@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Proyecto 2 (Bootstrap + JS)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Proyecto 2</a>
+      <span class="navbar-text">HTML + Bootstrap + JavaScript</span>
+    </div>
+  </nav>
+
+  <header class="container my-3">
+    <div class="alert alert-info mb-2">
+      <div><strong>API:</strong> <code>https://todoapitest.juansegaliz.com</code> — <a href="https://todoapitest.juansegaliz.com/swagger/index.html" target="_blank" class="link-dark">Swagger</a></div>
+      
+  </header>
+
+  <main class="container">
+    <div class="row g-3">
+      <section class="col-12 col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">Listar todos</h5>
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              
+              <button id="btnList" class="btn btn-primary mt-4">GET /todos</button>
+            </div>
+            <pre id="listOut" class="mt-3 pre-out"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="col-12 col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">Consultar por ID</h5>
+            <div class="row g-2 align-items-end">
+              <div class="col">
+                <label class="form-label">ID</label>
+                <input id="getId" class="form-control" placeholder="ej: 1"/>
+              </div>
+              <div class="col-auto">
+                <button id="btnGet" class="btn btn-primary">GET /todos/{id}</button>
+              </div>
+            </div>
+            <pre id="getOut" class="mt-3 pre-out"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="col-12 col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">Crear</h5>
+            <div class="mb-2">
+              <label class="form-label">Título</label>
+              <input id="cTitle" class="form-control" placeholder="Aprender Bootstrap"/>
+            </div>
+            <div class="row g-2">
+              <div class="col-6 form-check mt-2">
+                <input id="cDone" class="form-check-input" type="checkbox"/>
+                <label for="cDone" class="form-check-label">Completado</label>
+              </div>
+              <div class="col-6">
+                <label class="form-label">Prioridad (1–3)</label>
+                <input id="cPriority" type="number" min="1" max="3" value="2" class="form-control"/>
+              </div>
+            </div>
+            <button id="btnCreate" class="btn btn-success mt-3">POST /todos</button>
+            <pre id="createOut" class="mt-3 pre-out"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="col-12 col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">Actualizar</h5>
+            <div class="mb-2">
+              <label class="form-label">ID a actualizar</label>
+              <input id="uId" class="form-control" placeholder="ej: 355"/>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Título</label>
+              <input id="uTitle" class="form-control" placeholder="Nuevo título"/>
+            </div>
+            <div class="row g-2">
+              <div class="col-6 form-check mt-2">
+                <input id="uDone" class="form-check-input" type="checkbox"/>
+                <label for="uDone" class="form-check-label">Completado</label>
+              </div>
+              <div class="col-6">
+                <label class="form-label">Prioridad (1–3)</label>
+                <input id="uPriority" type="number" min="1" max="3" value="3" class="form-control"/>
+              </div>
+            </div>
+            <button id="btnUpdate" class="btn btn-warning mt-3 text-white">PUT /todos/{id}</button>
+            <pre id="updateOut" class="mt-3 pre-out"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="col-12 col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">Eliminar</h5>
+            <div class="row g-2 align-items-end">
+              <div class="col">
+                <label class="form-label">ID</label>
+                <input id="dId" class="form-control" placeholder="ID a eliminar"/>
+              </div>
+              <div class="col-auto">
+                <button id="btnDelete" class="btn btn-danger">DELETE /todos/{id}</button>
+              </div>
+            </div>
+            <pre id="deleteOut" class="mt-3 pre-out"></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container my-4">
+    <div class="text-center text-muted small">
+      Bootstrap 5 + JavaScript 
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>

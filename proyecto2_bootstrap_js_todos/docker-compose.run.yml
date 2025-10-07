@@ -1,0 +1,6 @@
+services:
+  proyecto2:
+    image: ${DOCKERHUB_USER:-tuvendedor}/proyecto2-bootstrap:latest
+    ports:
+      - "8082:80"
+    restart: unless-stopped
